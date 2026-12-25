@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Intervals in the poset of graphs"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  The set of all finite graphs is ordered by the relation of being an induced subgraph. This repository has a
+  paper on the intervals of this order and two programs that check it on small graphs. The paper proves that
+  almost all intervals are Boolean lattices, proves two conjectures of J. P. Smith (2019) on the Moebius function,
+  and gives the smallest intervals that are not unimodal, which M. K. Goldberg (1960s) and Smith had conjectured not to
+  exist and D. Stanton (1990) and V. Vatter (2026) had shown to exist. Not peer reviewed. The programs are under the MIT
+  License. The paper and the text are under the Creative Commons Attribution 4.0 International License
+  (CC BY 4.0).
+keywords:
+  - poset of graphs
+  - induced subgraph
+  - Boolean lattice
+  - Moebius function
+  - Schroeder number
+  - Catalan number
+  - unimodality

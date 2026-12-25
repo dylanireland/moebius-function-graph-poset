@@ -1,0 +1,1042 @@
+% Intervals in the poset of graphs. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Intervals in the poset of graphs}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\GG}{\mathcal G}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Cat}{\mathrm{Cat}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title{Intervals in the poset of graphs}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{06A07, 05A15, 05C60, 05C80}
+\keywords{poset of graphs, induced subgraph, interval, Boolean lattice, M\"obius function, Schr\"oder number, Catalan number,
+unimodality}
+
+\begin{document}
+
+\begin{abstract}
+We study the intervals of the set of all finite graphs, ordered by the relation of being an induced subgraph, and answer
+questions of Smith from 2019. First, almost all intervals $[H,G]$ in which $G$ has $n$ vertices are Boolean lattices as
+$n\to\infty$. So almost all intervals are shellable, and their M\"obius function is not $0$. Second, we prove two conjectures on
+the M\"obius function $\mu$: if $x+y=n$, then $\mu(nK_1,xP_5+yP_4)$ is, up to the sign $(-1)^y$, an entry of the triangle of
+Schr\"oder numbers, and $\mu(nK_1,nX)$ is the $n$th Catalan number if $X$ is the house graph. More generally we find
+$\mu(nK_1,nX)$ for all $21$ connected graphs $X$ with five vertices. The proof sums out small components and comes down to one
+algebraic equation for a generating function. Third, Goldberg in the 1960s for the intervals $[K_1,G]$, and Smith for all
+intervals, also in the poset of connected graphs, conjectured that the number of graphs with $k$ vertices first increases and
+then decreases with $k$. An example of Stanton in Young's lattice shows that this is false, as Vatter noted for the first poset.
+It leads to graphs with $24$ vertices. We give the smallest counterexamples. They have eight vertices, and seven in the case of
+connected graphs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection*{The poset of graphs}
+
+All graphs in this paper are finite and simple, and isomorphic graphs are not distinguished. We write $H\le G$ if $H$ is an
+induced subgraph of $G$, that is, if $H$ arises from $G$ by deleting vertices. This is a partial order on the set $\GG$ of
+all graphs, and the empty graph $0$, which has no vertices, is its least element. The interval $[H,G]$ consists of all graphs
+$F$ with $H\le F\le G$. Its rank is $|G|-|H|$, where $|G|$ is the number of vertices of $G$. Let $\GG^c$ be the set of all
+connected graphs with the same order. We write $G+H$ for the disjoint union of two graphs and $nG$ for the disjoint union of $n$
+copies of $G$, and $K_r$, $P_r$ and $C_r$ for the complete graph, the path and the cycle with $r$ vertices. So $nK_1$ consists
+of $n$ isolated vertices.
+
+Smith \cite{Smith} studied the intervals of $\GG$ in 2019 and stated several conjectures and questions about them. (Smith allows
+loops and multiple edges unless something else is said. This makes no difference for a single interval $[H,G]$ with a simple graph
+$G$, because the induced subgraphs of $G$ are simple too.) The same order was considered before by Sloss \cite{Sloss}, in
+connection with differential posets. Leach and Walsh \cite[Theorem~6]{LW} proved that the interval $[0,G]$ is a lattice if and
+only if $G$ or its complement is complete multipartite. Thatte \cite{Thatte} used these intervals, with multiplicities, in
+connection with the reconstruction conjecture, and Sykes \cite{Sykes} proved elementary properties of them (quoted from the review
+in zbMATH). This paper has three parts: what almost all intervals look like, values of the M\"obius
+function for some special intervals, and the smallest intervals that are not unimodal.
+
+\subsection*{Almost all intervals}
+
+The \emph{Boolean lattice} of rank $r$ is the set of all subsets of a set with $r$ elements, ordered by inclusion.
+
+\begin{theorem}\label{thm:almost}
+Among all intervals $[H,G]$ of $\GG$ with $|G|=n$, the proportion of those that are isomorphic to a Boolean lattice tends to $1$
+as $n\to\infty$. The same is true
+
+\textup{(a)} for the intervals with $|G|\le n$;
+
+\textup{(b)} for the intervals with $|G|=n$ and rank $r$, uniformly for all $r$ with $0\le r\le n-5\log_2n$;
+
+\textup{(c)} for the intervals of $\GG^c$.
+\end{theorem}
+
+A Boolean lattice of rank $r$ is shellable, its M\"obius function is $(-1)^r$, and it has $\binom rk$ elements of rank $k$. So the
+theorem says what almost all intervals look like. In particular, it answers Smith's question what proportion of the intervals
+$[H,G]$ have $\mu(H,G)\ne0$ \cite[Question~5.1]{Smith}: almost all of them.
+
+The probabilistic part of the proof is not new. In 1971 Korshunov \cite{Korshunov} proved that for almost all graphs $G$ with $n$
+vertices most sets $A$ of vertices are determined by the isomorphism type of $G[A]$, the subgraph induced by $A$, separately for
+every size $|A|\ge6\log_2n$. We add the step from sets of vertices to intervals, the count over graphs up to isomorphism, and part
+(c).
+
+Smith also conjectured, in the introduction of \cite{Smith}, that the proportion of the intervals that are shellable tends to $1$
+as the rank increases. This is not a precise statement, since there are infinitely many intervals of every rank. The theorem
+confirms it in two senses. It is true for all intervals with $|G|=n$ or $|G|\le n$ taken together, and most of these have a rank
+near $n/2$. It is also true if we fix the rank $r$, or let it grow with $n$ as in (b), and let $n\to\infty$. But it is not true
+if we fix the graph $H$. Smith proved that for some graphs $H$, for instance for $H=C_4$, and almost all graphs $G$ with $n$
+vertices the interval $[H,G]$ is not shellable \cite[Corollary~2.8]{Smith}. Since $C_4$ is one of the eleven graphs with four
+vertices, the proportion of shellable intervals does not tend to $1$ for $r=n-4$, and some condition of the kind of (b) is
+necessary.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrcc}
+\toprule
+$n$ & graphs $G$ & intervals $[H,G]$, $H\ne0$ & $\mu(H,G)=0$ & Boolean lattice\\
+\midrule
+$4$ & $11$ & $62$ & $29.0\%$ & $62.9\%$\\
+$5$ & $34$ & $318$ & $28.6\%$ & $52.2\%$\\
+$6$ & $156$ & $2458$ & $25.0\%$ & $45.8\%$\\
+$7$ & $1044$ & $29774$ & $17.5\%$ & $42.1\%$\\
+$8$ & $12346$ & $671477$ & $11.0\%$ & $41.4\%$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{The intervals $[H,G]$ of $\GG$ with $|G|=n$ and $H\ne0$, including those of rank $0$ and $1$. The last two columns give
+the proportion of the intervals with $\mu(H,G)=0$ and of the Boolean lattices.}\label{tab:small}
+\end{table}
+
+The limit cannot be seen in small graphs, see Table~\ref{tab:small}. Smith counts the intervals of simple graphs with $|G|\le n$
+and $\mu(H,G)=0$ for $n=4,5,6,7$ and gives the proportions $16.7\%$, $19.1\%$, $19.0\%$ and $14.2\%$ \cite[Section~5]{Smith}. Our
+programs find $20$ of $81$, $111$ of $399$, $725$ of $2857$ and $5943$ of $32631$ intervals with $H\ne0$, that is, $24.7\%$,
+$27.8\%$, $25.4\%$ and $18.2\%$. We do not know the reason for the difference. The theorem does not depend on these numbers.
+
+\subsection*{M\"obius numbers}
+
+The \emph{M\"obius function} $\mu$ of a poset assigns an integer to every pair $A\le B$. We have $\mu(A,A)=1$, and for $A<B$
+the numbers $\mu(A,C)$ of all $C$ with $A\le C\le B$ have the sum $0$, which gives $\mu(A,B)$ as soon as the other numbers are
+known. For example, the interval $[K_1,P_3]$ has the four elements $K_1$, $K_2$, $2K_1$ and $P_3$. The values of
+$\mu(K_1,\cdot)$ at the first three are $1$, $-1$ and $-1$, so the value at $P_3$ is $1$. Two larger intervals are shown in
+Figure~\ref{fig:intervals}. We put $\mu(A,B)=0$ if $A\not\le B$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\draw[black!45] (-0.23,5.46)--(-2.07,4.34) (0,5.46)--(0,4.34) (0.23,5.46)--(2.07,4.34) (-2.3,4.06)--(-2.3,2.94) (-2.07,4.06)--(-0.23,2.94) (-0.23,4.06)--(-2.07,2.94);
+\draw[black!45] (0,4.06)--(0,2.94) (0.23,4.06)--(2.07,2.94) (2.07,4.06)--(0.23,2.94) (-2.19,2.66)--(-1.31,1.54) (-1.95,2.66)--(0.93,1.51) (-0.12,2.66)--(-1.08,1.54);
+\draw[black!45] (0.12,2.66)--(1.08,1.54) (2.19,2.66)--(1.31,1.54) (-1.08,1.26)--(-0.12,0.14) (1.08,1.26)--(0.12,0.14) (7.98,5.41)--(6.32,4.39) (8.3,5.12)--(8.3,4.66);
+\draw[black!45] (8.62,5.41)--(10.28,4.39) (6.32,4.01)--(8,2.98) (8.3,3.74)--(8.3,3.12) (7.98,4.01)--(6.32,2.99) (8.62,4.01)--(10.37,2.94) (10.28,4.01)--(8.6,2.98);
+\draw[black!45] (10.6,3.74)--(10.6,2.94) (8.03,2.48)--(7.22,1.54) (8.57,2.48)--(9.38,1.54) (6.24,2.49)--(6.99,1.54) (10.25,2.66)--(7.37,1.51) (10.49,2.66)--(9.61,1.54);
+\draw[black!45] (7.22,1.26)--(8.18,0.14) (9.38,1.26)--(8.42,0.14);
+\draw[thick] (-0.6,5.6)--(-0.3,5.6) (-0.3,5.6)--(0,5.6) (0,5.6)--(0.3,5.6) (0.3,5.6)--(0.6,5.6) (-2.75,4.2)--(-2.45,4.2) (-2.45,4.2)--(-2.15,4.2);
+\draw[thick] (-2.15,4.2)--(-1.85,4.2) (-0.45,4.2)--(-0.15,4.2) (-0.15,4.2)--(0.15,4.2) (1.85,4.2)--(2.15,4.2) (2.45,4.2)--(2.75,4.2) (-2.6,2.8)--(-2.3,2.8);
+\draw[thick] (-2.3,2.8)--(-2,2.8) (-0.3,2.8)--(0,2.8) (-1.35,1.4)--(-1.05,1.4) (8.3,5.94)--(8.1,5.68) (8.3,5.94)--(8.5,5.68) (8.1,5.68)--(8.5,5.68);
+\draw[thick] (8.1,5.68)--(8.1,5.28) (8.5,5.68)--(8.5,5.28) (8.1,5.28)--(8.5,5.28) (5.8,4.4)--(6.2,4.4) (5.8,4.4)--(5.8,4) (6.2,4.4)--(6.2,4);
+\draw[thick] (5.8,4)--(6.2,4) (8.3,4.52)--(8.1,4.26) (8.3,4.52)--(8.5,4.26) (8.1,4.26)--(8.5,4.26) (8.1,4.26)--(8.1,3.88) (10.8,3.88)--(10.4,3.88);
+\draw[thick] (10.4,3.88)--(10.4,4.26) (10.4,4.26)--(10.6,4.52) (6,2.97)--(5.8,2.67) (6,2.97)--(6.2,2.67) (5.8,2.67)--(6.2,2.67) (8.48,2.62)--(8.12,2.62);
+\draw[thick] (8.12,2.62)--(8.12,2.98) (10.3,2.8)--(10.6,2.8) (6.95,1.4)--(7.25,1.4);
+\foreach \p in {(-0.6,5.6),(-0.3,5.6),(0,5.6),(0.3,5.6),(0.6,5.6),(-2.75,4.2),(-2.45,4.2),(-2.15,4.2),(-1.85,4.2)} \fill \p circle (1.5pt);
+\foreach \p in {(-0.45,4.2),(-0.15,4.2),(0.15,4.2),(0.45,4.2),(1.85,4.2),(2.15,4.2),(2.45,4.2),(2.75,4.2),(-2.6,2.8)} \fill \p circle (1.5pt);
+\foreach \p in {(-2.3,2.8),(-2,2.8),(-0.3,2.8),(0,2.8),(0.3,2.8),(2,2.8),(2.3,2.8),(2.6,2.8),(-1.35,1.4)} \fill \p circle (1.5pt);
+\foreach \p in {(-1.05,1.4),(1.05,1.4),(1.35,1.4),(0,0),(8.3,5.94),(8.1,5.68),(8.5,5.68),(8.1,5.28),(8.5,5.28)} \fill \p circle (1.5pt);
+\foreach \p in {(5.8,4.4),(6.2,4.4),(5.8,4),(6.2,4),(8.3,4.52),(8.1,4.26),(8.5,4.26),(8.1,3.88),(10.8,3.88)} \fill \p circle (1.5pt);
+\foreach \p in {(10.4,3.88),(10.4,4.26),(10.6,4.52),(6,2.97),(5.8,2.67),(6.2,2.67),(8.48,2.62),(8.12,2.62),(8.12,2.98)} \fill \p circle (1.5pt);
+\foreach \p in {(10.3,2.8),(10.6,2.8),(10.9,2.8),(6.95,1.4),(7.25,1.4),(9.35,1.4),(9.65,1.4),(8.3,0)} \fill \p circle (1.5pt);
+\node[right] at (0.63,5.6) {\small $1$};
+\node[left] at (-2.78,4.2) {\small $-1$};
+\node[right] at (0.48,4.2) {\small $-1$};
+\node[right] at (2.78,4.2) {\small $0$};
+\node[left] at (-2.63,2.8) {\small $1$};
+\node[right] at (0.33,2.8) {\small $1$};
+\node[right] at (2.63,2.8) {\small $0$};
+\node[left] at (-1.38,1.4) {\small $-1$};
+\node[right] at (1.38,1.4) {\small $-1$};
+\node[right] at (0.03,0) {\small $1$};
+\node[right] at (8.53,5.6) {\small $1$};
+\node[left] at (5.77,4.2) {\small $0$};
+\node[right] at (8.53,4.2) {\small $-1$};
+\node[right] at (10.83,4.2) {\small $-1$};
+\node[left] at (5.77,2.8) {\small $0$};
+\node[right] at (8.51,2.8) {\small $1$};
+\node[right] at (10.93,2.8) {\small $1$};
+\node[left] at (6.92,1.4) {\small $-1$};
+\node[right] at (9.68,1.4) {\small $-1$};
+\node[right] at (8.33,0) {\small $1$};
+\end{tikzpicture}
+\caption{The intervals $[K_1,P_5]$ and $[K_1,X]$, where $X$ is the house, with the values of $\mu(K_1,\cdot)$. (The second one
+is Figure~3.1 of \cite{Smith}. In the arXiv version the triangle is missing there, and the two values $-1$ in the second row are
+printed as $1$.)}\label{fig:intervals}
+\end{figure}
+
+Let $\Cat_n=\frac1{n+1}\binom{2n}n$ be the Catalan numbers, and for $0\le k\le n$ let
+\[
+  T(n,k)=\frac1{k+1}\binom{n+k}n\binom nk .
+\]
+This is the triangle A088617 in \cite{OEIS} with the rows $1$; $1,1$; $1,3,2$; $1,6,10,5$; $1,10,30,35,14$ and so on. The sums
+of its rows are the Schr\"oder numbers $1$, $2$, $6$, $22$, $90$, and $T(n,n)=\Cat_n$. The \emph{house} is the graph at the top
+of Figure~\ref{fig:intervals} on the right, a cycle $C_4$ with a fifth vertex that is joined to two neighboring vertices of the
+cycle. Smith proved that $\mu(nK_1,nP_5)=\Cat_n$, and that $\mu(nK_1,xP_4+yP_3)=(-1)^x\binom ny$ if $x+y=n$
+\cite[Propositions~4.13 and~4.14]{Smith}, both with discrete Morse theory. Computations led to the following statements.
+
+\begin{conjecture}[Smith {\cite[Conjectures~4.16 and~4.17]{Smith}}]\label{conj:mu}
+\textup{(a)} If $x+y=n$, then $\mu(nK_1,xP_5+yP_4)=(-1)^yT(n,x)$.
+
+\textup{(b)} If $X$ is the house, then $\mu(nK_1,nX)=\Cat_n$ for all $n\ge1$.
+\end{conjecture}
+
+For disjoint unions of paths the order is the refinement order of partitions of integers. Replace every component $P_a$ by a part
+$a+1$. Then $H\le G$ if and only if the parts of $H$ and a suitable number of parts $1$ form a refinement of the partition that
+belongs to $G$. So the number in (a) is the M\"obius number of the interval from $(2^n,1^{4x+3y})$ to $(6^x,5^y)$ in the poset of
+partitions of $6x+5y$, ordered by refinement. Ziegler \cite{Ziegler} showed that the M\"obius function of these posets does not
+alternate in sign in general (quoted from the abstract).
+
+We need names for some small graphs. The \emph{claw} is $K_{1,3}$. The \emph{paw} $W$ is a triangle with a fourth vertex that is
+joined to one vertex of the triangle, and $K_4^-$ is $K_4$ without an edge. We say that $X$ \emph{contains} $H$ if $H\le X$.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a connected graph with five vertices that does not contain the claw, but contains at least one of the graphs $P_4$
+and $W$. Let $D_1,\dots,D_a$ be those of these two graphs that it contains, so that $a\in\{1,2\}$. Put $b=1$ if $X$ contains
+$P_3+K_1$, and $b=0$ if not. Let $Y$ be the power series in the variables $d_1,\dots,d_a,x$ with coefficients in $\ZZ[t]$ and
+constant term $1$ for which
+\begin{equation}\label{eq:Y}
+  (Y-t)(1-txY)^{a+b-1}=(1-t)\prod_{i=1}^a(1-td_iY).
+\end{equation}
+Then, for all $n,i,j,k,l_1,\dots,l_a,m\ge0$, the number
+\[
+  \mu(nK_1,\;iK_1+jK_2+kP_3+l_1D_1+\dots+l_aD_a+mX)
+\]
+is the coefficient of $t^nu^iv^jc^kd_1^{l_1}\cdots d_a^{l_a}x^m$ in the series
+\begin{equation}\label{eq:F}
+  F=\frac{1-u}{1-tu}\,(1-tv)\,\frac{(1-t^2c)\,Y}{1-tcY}.
+\end{equation}
+If one of the graphs $K_3$, $K_4$, $C_4$, $K_4^-$ is a component of $G$, then $\mu(nK_1,G)=0$ for all $n$.
+\end{theorem}
+
+Since $d_i$ and $x$ occur in \eqref{eq:Y} only in products with $Y$, the equation determines the coefficients of $Y$ one degree
+after the other. The theorem covers all graphs whose components are induced subgraphs of $X$, because $K_3$, $K_4$, $C_4$ and
+$K_4^-$ are the only possible components that do not occur in \eqref{eq:F}. The path $P_5$ contains $P_4$ and $P_3+K_1$, but not
+$W$, so $a=b=1$. The house contains $P_4$ and $W$, but not $P_3+K_1$, so $a=2$ and $b=0$. For graphs without components $W$ we
+get the same equation in both cases, and this explains Conjecture~\ref{conj:mu}(b).
+
+\begin{corollary}\label{cor:mu}
+Conjecture~\ref{conj:mu} is true. If $X$ is $P_5$ or the house, then moreover $\mu(nK_1,mX)=(-1)^{n-m}T(m,2m-n)$ for
+$m\le n\le2m$, and $\mu(nK_1,mX)=0$ for all other $n$.
+\end{corollary}
+
+\begin{theorem}\label{thm:five}
+Let $X$ be a connected graph with five vertices, and let $s$ be the number of graphs among $P_4$, $W$ and $P_3+K_1$ that it
+contains. Then for all $n\ge1$
+\[
+  \mu(nK_1,nX)=0\ \text{ if } s\le1,\qquad \mu(nK_1,nX)=\Cat_n\ \text{ if } s=2,\qquad
+  \mu(nK_1,nX)=\frac1{n+1}\binom{3n+1}n\ \text{ if } s=3 .
+\]
+\end{theorem}
+
+There are $21$ connected graphs with five vertices. Figure~\ref{fig:five} shows the eight with $s=2$ and the bull, the only one
+with $s=3$. The numbers for the bull are $2$, $7$, $30$, $143$, $728$ and so on, the sequence A006013 in \cite{OEIS}. If $G$ has
+no isolated vertices and more than $n$ components, then $\mu(nK_1,G)=0$ by Lemma~\ref{lem:divisible} below. So $n$ is the
+smallest number $r$ for which $\mu(rK_1,nX)$ can be different from $0$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\draw[thick] (-0.5,0.35)--(-0.25,-0.15) (-0.25,-0.15)--(0,0.35) (0,0.35)--(0.25,-0.15) (0.25,-0.15)--(0.5,0.35) (1.75,0.1)--(1.4,0.45) (1.75,0.1)--(2.1,0.45);
+\draw[thick] (1.75,0.1)--(1.75,-0.2) (1.75,-0.2)--(1.75,-0.5) (3.7,0)--(3.7,0.4) (3.7,0.4)--(3.3,0.4) (3.3,0.4)--(3.3,0) (3.3,0)--(3.7,0);
+\draw[thick] (3.7,0)--(3.7,-0.45) (5.25,0)--(5.25,0.5) (5.25,0)--(4.87,0.25) (5.25,0)--(5.63,0.25) (5.25,0.5)--(4.87,0.25) (5.25,0.5)--(5.63,0.25);
+\draw[thick] (5.25,0)--(5.25,-0.45) (7,0.5)--(6.76,0.18) (7,0.5)--(7.24,0.18) (6.76,0.18)--(7.24,0.18) (6.76,0.18)--(6.76,-0.32) (7.24,0.18)--(7.24,-0.32);
+\draw[thick] (6.76,-0.32)--(7.24,-0.32) (8.27,0.12)--(8.57,0.42) (8.57,0.42)--(8.93,0.42) (8.93,0.42)--(9.23,0.12) (8.75,-0.4)--(8.27,0.12) (8.75,-0.4)--(8.57,0.42);
+\draw[thick] (8.75,-0.4)--(8.93,0.42) (8.75,-0.4)--(9.23,0.12) (10.2,0.22)--(10.8,0.22) (10.2,0.22)--(10.5,-0.06) (10.2,0.22)--(10.5,0.5) (10.8,0.22)--(10.5,-0.06);
+\draw[thick] (10.8,0.22)--(10.5,0.5) (10.5,-0.06)--(10.5,-0.45) (12,0.5)--(12.5,0.5) (12.5,0.5)--(12.25,0.15) (12,0.5)--(12.25,0.15) (12.25,0.15)--(12.25,-0.17);
+\draw[thick] (12.25,-0.17)--(12.25,-0.48) (13.78,0.02)--(14.22,0.02) (14.22,0.02)--(14,-0.36) (13.78,0.02)--(14,-0.36) (13.78,0.02)--(13.58,0.42) (14.22,0.02)--(14.42,0.42);
+\foreach \p in {(-0.5,0.35),(-0.25,-0.15),(0,0.35),(0.25,-0.15),(0.5,0.35),(1.75,0.1),(1.4,0.45),(2.1,0.45),(1.75,-0.2)} \fill \p circle (1.5pt);
+\foreach \p in {(1.75,-0.5),(3.7,0),(3.7,0.4),(3.3,0.4),(3.3,0),(3.7,-0.45),(5.25,0),(5.25,0.5),(4.87,0.25)} \fill \p circle (1.5pt);
+\foreach \p in {(5.63,0.25),(5.25,-0.45),(7,0.5),(6.76,0.18),(7.24,0.18),(6.76,-0.32),(7.24,-0.32),(8.27,0.12),(8.57,0.42)} \fill \p circle (1.5pt);
+\foreach \p in {(8.93,0.42),(9.23,0.12),(8.75,-0.4),(10.2,0.22),(10.8,0.22),(10.5,-0.06),(10.5,0.5),(10.5,-0.45),(12,0.5)} \fill \p circle (1.5pt);
+\foreach \p in {(12.5,0.5),(12.25,0.15),(12.25,-0.17),(12.25,-0.48),(13.78,0.02),(14.22,0.02),(14,-0.36),(13.58,0.42),(14.42,0.42)} \fill \p circle (1.5pt);
+\node[below] at (0,-0.6) {\small $P_5$};
+\node[below] at (1.75,-0.6) {\small fork};
+\node[below] at (3.5,-0.6) {\small banner};
+\node[below] at (5.25,-0.6) {\small dart};
+\node[below] at (7,-0.6) {\small house};
+\node[below] at (8.75,-0.6) {\small gem};
+\node[below] at (10.5,-0.6) {\small kite};
+\node[below] at (12.25,-0.6) {\small tadpole};
+\node[below] at (14,-0.6) {\small bull};
+\end{tikzpicture}
+\caption{The connected graphs $X$ with five vertices for which $\mu(nK_1,nX)\ne0$. It is $\Cat_n$ for the first eight graphs and
+$\frac1{n+1}\binom{3n+1}n$ for the bull.}\label{fig:five}
+\end{figure}
+
+\subsection*{Level numbers}
+
+The \emph{level numbers} of an interval $[H,G]$ are the numbers of graphs with $k$ vertices in it, for $k=|H|,|H|+1,\dots,|G|$. The
+interval is \emph{unimodal} if they first weakly increase and then weakly decrease. By Theorem~\ref{thm:almost} this is true for
+almost all intervals.
+
+\begin{conjecture}[{Goldberg \cite[p.~121]{Vizing} for the intervals $[K_1,G]$ of $\GG$, Smith
+\cite[Conjecture~5.2]{Smith}}]\label{conj:uni}
+All intervals of $\GG$ and of $\GG^c$ are unimodal.
+\end{conjecture}
+
+For the intervals $[K_1,G]$ of $\GG$ the question is much older. Vizing \cite[p.~121]{Vizing} reported in 1968 that Goldberg
+conjectured the following: the number $\nu_k(G)$ of induced subgraphs of $G$ with $k$ vertices, up to isomorphism, consists of two
+monotone pieces as a function of $k$. In 1986 Pouzet and Rosenberg \cite[p.~367]{PR} asked the same question for all finite
+relational structures (see \cite[Section~2]{Vatter}). Half of the conjecture is true for every graph: the numbers $\nu_k(G)$ weakly
+increase up to the middle, by a result of Pouzet and Rosenberg \cite[Corollary~2.11]{PR} on relational structures, which was stated
+for graphs by Mnukhin and Siemons \cite[Theorem~1.3]{MS}. For almost all graphs $G$ with $n$ vertices the other half is true as
+well, because Korshunov \cite[Corollary~2]{Korshunov} proved that $\nu_k(G)>\nu_{k+1}(G)$ for $n/2\le k<n$. But it is not true for
+all graphs. If we describe disjoint unions of complete graphs by the orders of their components, then $\le$ becomes the containment
+order of partitions (for the complements of these graphs this is in the proof of \cite[Theorem~6]{LW}). Stanton
+\cite[Section~2]{Stanton} found in 1990 that
+$(8,8,4,4)$ contains $31$, $30$ and $31$ partitions of $14$, $15$ and $16$, and Vatter \cite[Section~2]{Vatter} noted in 2026 that
+the graph $2K_8+2K_4$ therefore has the same numbers of induced subgraphs. Smith's conjecture is not mentioned there. The
+complement of this graph and all induced subgraphs of the complement with more than eight vertices are connected, so the example
+also settles the case of $\GG^c$. These graphs have $24$ vertices. We give the smallest examples.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\draw[thick] (-0.75,0.75)--(-0.75,-0.75) (-0.75,0.75)--(-2.25,0.75) (-0.75,0.75)--(-2.25,-0.75) (-0.75,-0.75)--(-2.25,0.75) (-0.75,-0.75)--(-2.25,-0.75) (-2.25,0.75)--(-2.25,-0.75);
+\draw[thick] (0.75,0.75)--(0.75,-0.75) (0.75,0.75)--(2.25,0.75) (0.75,0.75)--(2.25,-0.75) (0.75,-0.75)--(2.25,0.75) (0.75,-0.75)--(2.25,-0.75) (2.25,0.75)--(2.25,-0.75);
+\draw[thick] (-0.75,0.75)--(0.75,0.75) (-0.75,-0.75)--(0.75,-0.75) (7.2,1.05)--(8.11,0.53) (8.11,0.53)--(8.11,-0.53) (8.11,-0.53)--(7.2,-1.05) (7.2,-1.05)--(6.29,-0.53);
+\draw[thick] (6.29,-0.53)--(6.29,0.53) (6.29,0.53)--(7.2,1.05) (7.2,0)--(7.2,1.05) (7.2,0)--(8.11,-0.53) (7.2,0)--(6.29,-0.53);
+\foreach \p in {(-0.75,0.75),(-0.75,-0.75),(-2.25,0.75),(-2.25,-0.75),(0.75,0.75),(0.75,-0.75),(2.25,0.75),(2.25,-0.75),(7.2,1.05)} \fill \p circle (1.5pt);
+\foreach \p in {(8.11,0.53),(8.11,-0.53),(7.2,-1.05),(6.29,-0.53),(6.29,0.53),(7.2,0)} \fill \p circle (1.5pt);
+\node[above] at (-0.75,0.75) {\small $a_1$};
+\node[below] at (-0.75,-0.75) {\small $a_2$};
+\node[above] at (-2.25,0.75) {\small $a_3$};
+\node[below] at (-2.25,-0.75) {\small $a_4$};
+\node[above] at (0.75,0.75) {\small $b_1$};
+\node[below] at (0.75,-0.75) {\small $b_2$};
+\node[above] at (2.25,0.75) {\small $b_3$};
+\node[below] at (2.25,-0.75) {\small $b_4$};
+\node[above] at (7.2,1.05) {\small $v_1$};
+\node[right] at (8.11,0.53) {\small $v_2$};
+\node[right] at (8.11,-0.53) {\small $v_3$};
+\node[below] at (7.2,-1.05) {\small $v_4$};
+\node[left] at (6.29,-0.53) {\small $v_5$};
+\node[left] at (6.29,0.53) {\small $v_6$};
+\node[below] at (7.2,0) {\small $z$};
+\end{tikzpicture}
+\caption{The graphs $Q$ and $R$ of Theorem~\ref{thm:uni}.}\label{fig:uni}
+\end{figure}
+
+\begin{theorem}\label{thm:uni}
+\textup{(a)} Let $Q$ be the graph with eight vertices that consists of two disjoint copies of $K_4$ and two edges between them
+without a common vertex. The interval $[K_1,Q]$ of $\GG$ has the level numbers $1,2,3,6,5,6,2,1$.
+
+\textup{(b)} Let $R$ be the graph with seven vertices that arises from the graph of the cube by deleting a vertex. The interval
+$[K_1,R]$ of $\GG^c$ has the level numbers $1,1,1,3,2,3,1$.
+
+\textup{(c)} All intervals $[H,G]$ of $\GG$ with $|G|\le7$ and all intervals $[H,G]$ of $\GG^c$ with $|G|\le6$ are unimodal.
+\end{theorem}
+
+The proofs of (a) and (b) in Section~\ref{sec:levels} do not need a computer. Part (c) is the result of a computation, which also
+shows the following.
+The graph $Q$ and its complement are the only graphs with eight vertices at the top of an interval of $\GG$ that is not unimodal,
+and $R$ and $Q-a_3$ are the only graphs with seven vertices at the top of such an interval of $\GG^c$. The interval $[K_1,Q]$ of
+$\GG^c$ has the level numbers $1,1,2,4,3,4,2,1$, so $Q$ is a counterexample in both posets.
+
+\subsection*{The idea of the proofs}
+
+For Theorem~\ref{thm:almost} we show that in a random graph $G$ most sets $A$ of vertices determine all their vertices: the
+identity is the only embedding of the induced subgraph $G[A]$ into $G$, and the other vertices have different neighbors in $A$.
+Then the graphs between $G[A]$ and $G$ are exactly the graphs $G[B]$ with $A\subseteq B$ (Section~\ref{sec:almost}).
+
+For the M\"obius numbers we collect the numbers $\mu(nK_1,G)$ for all $n$ in the polynomial $f(G)=\sum_n\mu(nK_1,G)t^n$. The sum of
+$f(H)$ over all $H\le G$ is $0$ if $G$ has an edge. An induced subgraph $H$ of $G$ is a way to distribute the components of $H$ to
+the components of $G$, and in this sum the components $K_1$ and $K_2$ of $H$ can be summed out, because the sums telescope
+(Section~\ref{sec:small}). In the situation of Theorem~\ref{thm:main} the components $P_3$ telescope too. What remains is a sum
+over the integral points of a cone, and its generating function is a product of geometric series and of one factor that vanishes
+because of \eqref{eq:Y} (Section~\ref{sec:proof}). The lowest coefficients of $f(G)$ belong to the limit $t\to0$ of
+\eqref{eq:Y}. They give Conjecture~\ref{conj:mu} (Section~\ref{sec:numbers}), and for graphs with a claw we consider only them
+(Section~\ref{sec:claw}).
+
+\section{Almost all intervals are Boolean lattices}\label{sec:almost}
+
+Let $G$ be a graph with the vertex set $V=\{1,\dots,n\}$. For $B\subseteq V$ let $G[B]$ be the subgraph that is induced by $B$. An
+\emph{embedding} of $B$ is an injective map $\psi:B\to V$ such that for all $x,y\in B$ the vertices $\psi(x)$ and $\psi(y)$ are
+adjacent if and only if $x$ and $y$ are adjacent. We call a set $A\subseteq V$ \emph{good} for $G$ if
+
+(i) the identity is the only embedding of $A$, and
+
+(ii) different vertices in $V\setminus A$ have different sets of neighbors in $A$.
+
+\begin{lemma}\label{lem:good}
+If $A$ is good for $G$, then $B\mapsto G[B]$ is an isomorphism from the set of all $B$ with $A\subseteq B\subseteq V$, ordered by
+inclusion, to the interval $[G[A],G]$. So this interval is a Boolean lattice of rank $n-|A|$. If $A$ and $A'$ are good for $G$ and
+$G[A]$ and $G[A']$ are isomorphic, then $A=A'$.
+\end{lemma}
+
+\begin{proof}
+Let $A\subseteq B$, and let $\psi$ be an embedding of $B$. By (i) it is the identity on $A$. So it maps a vertex $b\in B\setminus A$
+to a vertex outside $A$ with the same neighbors in $A$, and by (ii) this vertex is $b$. Hence the identity is the only embedding of
+$B$. Let $F\in[G[A],G]$. Then $F=G[C]$ for some $C\subseteq V$, and $G[A]\le G[C]$ gives an embedding of $A$ with values in $C$. It
+is the identity, so $A\subseteq C$. This shows that the map is surjective. If $A\subseteq B\cap B'$ and $G[B]\le G[B']$, then there
+is an embedding of $B$ with values in $B'$. It is the identity, so $B\subseteq B'$. The converse is clear, and so the map is an
+isomorphism. Finally, an isomorphism from $G[A]$ to $G[A']$ is an embedding of $A$, so it is the identity, and $A=A'$.
+\end{proof}
+
+\begin{lemma}\label{lem:random}
+Let $G$ be a random graph with the vertex set $V$, in which every pair of vertices is an edge with probability $\frac12$,
+independently of the other pairs. If $A\subseteq V$ has $m$ elements, then the expected number of embeddings of $A$ that are not the
+identity is at most $\sum_{j\ge1}\bigl(mn\,2^{-(m-2)/4}\bigr)^j$.
+\end{lemma}
+
+\begin{proof}
+Let $\psi:A\to V$ be an injective map, and let $M$ be the set of all $a\in A$ with $\psi(a)\ne a$. Let $j=|M|\ge1$. For a pair
+$e=\{a,b\}\subseteq A$ let $\psi(e)=\{\psi(a),\psi(b)\}$. Then $\psi$ is an embedding if and only if for every $e$ both $e$ and
+$\psi(e)$ are edges or both are not. We draw an arrow from $e$ to $\psi(e)$ for every $e$ in the set $P$ of all pairs with
+$\psi(e)\ne e$. Since $\psi$ is injective, at most one arrow begins and at most one arrow ends at every pair of vertices. So the
+arrows form disjoint paths and cycles, and every cycle has at least two arrows. In a path with $\ell$ arrows, $\ell+1$ pairs have to
+be all edges or all not, and this has probability $2^{-\ell}$. In a cycle with $\ell$ arrows these are $\ell$ pairs, and the
+probability is $2^{-(\ell-1)}\le2^{-\ell/2}$. Different paths and cycles are independent. So $\psi$ is an embedding with
+probability at most $2^{-|P|/2}$.
+
+There are $j(m-j)+\frac{j(j-1)}2$ pairs $e\subseteq A$ that contain an element of $M$. If $\psi(e)=e$ for such a pair, then $\psi$
+exchanges its two elements. So there are at most $\frac j2$ pairs of this kind, and since $j\le m$,
+\[
+  |P|\ge j(m-j)+\frac{j(j-1)}2-\frac j2=j\Bigl(m-\frac j2-1\Bigr)\ge\frac{j(m-2)}2 .
+\]
+There are at most $\binom mjn^j\le(mn)^j$ maps $\psi$ with $|M|=j$. This gives the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:almost}]
+Let $m\ge5\log_2n$ and $n\ge3$. Since $m2^{-m/4}$ decreases for $m\ge6$, the number $mn\,2^{-(m-2)/4}$ is at most
+$5\sqrt2\,n^{-1/4}\log_2n$, which tends to $0$. So by Lemma~\ref{lem:random} the expected number of embeddings different from the
+identity tends to $0$, uniformly for all sets $A$ with at least $5\log_2n$ elements. Condition (ii) is violated for such a set with
+probability at most $n^22^{-m}\le n^{-3}$. Hence there are numbers $\delta_n\to0$ such that every such set is good for $G$ with
+probability at least $1-\delta_n$. For $A=V$ the embeddings are the automorphisms of $G$. So we may also assume that the expected
+value of $|\Aut G|-1$ is at most $\delta_n$.
+
+Let $a(G)$ be the number of sets with at least $5\log_2n$ elements that are good for $G$, and let $\EE$ denote the expected value for
+the random graph $G$. The proportion of the sets $A\subseteq V$ with fewer than $5\log_2n$ elements tends to $0$. So there are
+numbers $\varepsilon_n\to0$ with $\EE(2^n-a(G))\le\varepsilon_n2^n$.
+
+There are $n!/|\Aut G|$ graphs with the vertex set $V$ that are isomorphic to $G$. So for every function $\varphi$ of graphs the
+sum of $\varphi(G)$ over all graphs with $n$ vertices up to isomorphism is $\gamma\,\EE(|\Aut G|\,\varphi(G))$ with
+$\gamma=2^{\binom n2}/n!$. For every $G$ there are at most $2^n$ intervals $[H,G]$, and by Lemma~\ref{lem:good} at least $a(G)$ of
+them are Boolean lattices. So the number of intervals $[H,G]$ with $|G|=n$ that are not Boolean lattices is at most
+\[
+  \gamma\,\EE\bigl(|\Aut G|\,(2^n-a(G))\bigr)\le\gamma\,\EE\bigl(2^n-a(G)\bigr)+\gamma\,2^n\,\EE\bigl(|\Aut G|-1\bigr)
+  \le\gamma\,2^n(\varepsilon_n+\delta_n),
+\]
+and at least $\gamma\,\EE(a(G))\ge\gamma\,2^n(1-\varepsilon_n)$ of these intervals are Boolean lattices. This proves the first
+statement.
+
+(a) If $q_k$ is the number of intervals with $|G|=k$ and $q_k'$ the number of those that are not Boolean lattices, then
+$q_k'/q_k\to0$ and $q_k\to\infty$. So $(q_1'+\dots+q_n')/(q_1+\dots+q_n)\to0$.
+
+(b) Here we use only the sets $A$ with $n-r\ge5\log_2n$ elements. There are $\binom nr$ of them. We replace $2^n$ by $\binom nr$ and
+$\varepsilon_n$ by $\delta_n$ in the argument above. The bounds do not depend on $r$.
+
+(c) We call a good set $A$ \emph{very good} if $G[A]$ is connected and every vertex outside $A$ has a neighbor in $A$. Then $G[B]$
+is connected for all $B\supseteq A$, and so $[G[A],G]$ is the same interval in $\GG^c$ as in $\GG$. For $|A|=m\ge5\log_2n$ the graph
+$G[A]$ is not connected with probability at most $\sum_{1\le i\le m/2}\binom mi2^{-i(m-i)}\le\sum_{i\ge1}(m2^{-m/2})^i$, and some
+vertex outside $A$ has no neighbor in $A$ with probability at most $n2^{-m}$. Both bounds tend to $0$. So we can count very good sets
+instead of good sets.
+\end{proof}
+
+Korshunov \cite[Lemma on p.~265]{Korshunov} proved that for large $n$ and $6\log_2n\le k\le n$ the expected number of sets
+$A\subseteq V$ with $k$ elements for which there is another set $A'$ with $G[A']\cong G[A]$ is less than $3nk2^{-k}\binom nk$. So
+almost all graphs have $(1+o(1))2^n$ induced subgraphs that are pairwise not isomorphic \cite[Corollary~1]{Korshunov}. Erd\H os and
+Koml\'os \cite[Theorem~2]{EK} found this independently, with more than $2^n-2^{(1/2+\varepsilon)n}$ such subgraphs for every
+$\varepsilon>0$, and Krivelevich and Zhukovskii \cite[Theorem~1]{KZ} studied this number for random graphs with other edge
+probabilities. M\"uller \cite[Corollary~1]{Muller} proved that in almost all graphs with $n$ vertices the induced subgraphs with at
+least $(1+\varepsilon)\frac n2$ vertices have no automorphisms except the identity and are pairwise not isomorphic. Together with
+the theorem of Erd\H os and R\'enyi \cite{ER} that almost all graphs have no automorphism except the identity, Korshunov's lemma
+also shows that most sets $A$ satisfy condition (i). The bound of Lemma~\ref{lem:random} is weaker than Korshunov's, but it includes
+the automorphisms and has a short proof. In a sample of $20$ random graphs
+with $n$ vertices and one random set of vertices in each of them, $6$, $17$ and $20$ of the sets were good for $n=20$, $30$ and $40$.
+
+\section{Small components}\label{sec:small}
+
+For a graph $G$ let $f(G)=\sum_{n\ge0}\mu(nK_1,G)t^n$. This is a polynomial, because $nK_1\le G$ for finitely many $n$ only. For
+every $n$ the sum of $\mu(nK_1,H)$ over all $H\le G$ is $1$ if $G=nK_1$, and $0$ otherwise. Hence
+\begin{equation}\label{eq:sum}
+  \sum_{H\le G}f(H)=\tau(G),\qquad\text{where }\tau(nK_1)=t^n,\text{ and }\tau(G)=0\text{ if $G$ has an edge.}
+\end{equation}
+These equations determine $f(G)$ recursively. For instance, $f(0)=1$, $f(K_1)=t-1$ and $f(K_2)=-t$.
+
+Every component of an induced subgraph $H$ of $G$ lies in one component of $G$. So $H\le G$ if and only if the components of $H$
+can be distributed to the components of $G$ in such a way that for every component $Z$ of $G$ the union of those that are given
+to $Z$ is an induced subgraph of $Z$. We call this a \emph{placement} of $H$ in $G$, and we say that $Z$ \emph{holds} what is
+given to it. A component of $G$ that holds nothing is \emph{empty}. For $H\le G$ let $\kappa(G;H)$ be the largest $j$ with
+$H+jK_1\le G$.
+
+\begin{lemma}\label{lem:vertices}
+If $G$ has no isolated vertices and $j\ge1$, then $f(G+jK_1)=(t^j-t^{j-1})f(G)$. For every graph $G$ we have
+\begin{equation}\label{eq:kappa}
+  \sum_Ht^{\kappa(G;H)}f(H)=\tau(G),
+\end{equation}
+where $H$ runs through the graphs $H\le G$ without isolated vertices.
+\end{lemma}
+
+\begin{proof}
+Let $h(G+jK_1)=(t^j-t^{j-1})f(G)$ and $h(G)=f(G)$ for all graphs $G$ without isolated vertices and all $j\ge1$. If $H\le G$ has no
+isolated vertices, then $H+jK_1\le G$ if and only if $j\le\kappa=\kappa(G;H)$, and
+$1+(t-1)+(t^2-t)+\dots+(t^\kappa-t^{\kappa-1})=t^\kappa$. So the left side of \eqref{eq:kappa} is $S(G)=\sum_{H\le G}h(H)$. We
+show by induction on the number of vertices that $f(G)=h(G)$. Then \eqref{eq:kappa} is \eqref{eq:sum}. There is nothing to show
+if $G$ has no isolated vertices. Let $G=G'+K_1$. The component $K_1$ of $G$ can only hold one $K_1$. So for graphs $H$ without
+isolated vertices $H\le G$ is the same as $H\le G'$, and $\kappa(G;H)=\kappa(G';H)+1$. Hence $S(G)=tS(G')$. By induction
+$S(G')=\tau(G')$, so $S(G)=t\tau(G')=\tau(G)$. Thus the sums of $h(H)$ and of $f(H)$ over all $H\le G$ are equal. By induction
+the terms for $H<G$ are equal too, and so $f(G)=h(G)$.
+\end{proof}
+
+\begin{lemma}\label{lem:edges}
+If $K_2$ is not a component of $G$, then $f(G+K_2)=-tf(G)$, and $f(G+jK_2)=0$ for $j\ge2$. For every graph $G$ we have
+\begin{equation}\label{eq:beta}
+  \sum_H\beta(G;H)f(H)=\tau(G),
+\end{equation}
+where $H$ runs through the graphs $H\le G$ without components $K_1$ and $K_2$, and
+\[
+  \beta(G;H)=t^{\kappa(G;H)}-t^{\kappa(G;H+K_2)+1}\ \text{ if $H+K_2\le G$},\qquad
+  \beta(G;H)=t^{\kappa(G;H)}\ \text{ if not.}
+\]
+In the first case we have
+\begin{equation}\label{eq:replace}
+  \kappa(G;H+K_2)\le\kappa(G;H)-1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In a placement we can replace $K_2$ by $K_1$, and this gives \eqref{eq:replace}. By Lemma~\ref{lem:vertices} it is enough to prove
+the formulas for $f$ if $G$ has no isolated vertices. Let $h$ be the function on the graphs without isolated vertices that is
+defined by these formulas: $h(G+K_2)=-tf(G)$, $h(G+jK_2)=0$ and $h(G)=f(G)$ if $G$ has no components $K_1$ and $K_2$ and
+$j\ge2$. If we put $h$ for $f$ in the left side of \eqref{eq:kappa} and collect the terms for $H$ and $H+K_2$, we get the left
+side of \eqref{eq:beta}. So it remains to show that $f=h$, and we use induction again. Let $G=G'+K_2$. The component $K_2$ of $G$
+can hold one $K_1$ or one $K_2$. So the graphs $H$ in \eqref{eq:beta} satisfy $H\le G'$, $\kappa(G;H)=\kappa(G';H)+1$, and
+$H+K_2\le G$ with $\kappa(G;H+K_2)\ge\kappa(G';H)=\kappa(G;H)-1$. By \eqref{eq:replace} this is an equality, and $\beta(G;H)=0$.
+So the left side of \eqref{eq:beta} is $0=\tau(G)$, which means that \eqref{eq:kappa} is also true for $G$ if we put $h$ for $f$.
+By induction the terms of the two sums for $H<G$ agree, and $\kappa(G;G)=0$. Hence $f(G)=h(G)$.
+\end{proof}
+
+We call a connected graph $Z$ \emph{null} if $f(G+Z)=0$ for every graph $G$.
+
+\begin{lemma}\label{lem:null}
+Let $Z$ be a connected graph, and let $Z'<Z$ be a connected graph with at least two vertices. If every graph $H<Z$ without null
+components satisfies $H\le Z'$, then $Z$ is null. In particular, $C_4$, $K_4^-$ and all $K_r$ with $r\ge3$ are null.
+\end{lemma}
+
+\begin{proof}
+We use induction on the number of vertices of $G$. By \eqref{eq:sum}, $f(G+Z)$ is the negative sum of $f(H)$ over all
+$H<G+Z$. Let $f(H)\ne0$. Then $H$ has no null component, and it has no component $Z$ by induction. So in a placement of $H$ in
+$G+Z$ the component $Z$ holds a graph $<Z$ without null components. This is an induced subgraph of $Z'$, and therefore
+$H\le G+Z'$. Conversely, $G+Z'<G+Z$. So $f(G+Z)$ is the negative sum of $f(H)$ over all $H\le G+Z'$, which is $-\tau(G+Z')=0$
+because $Z'$ has an edge.
+
+For $K_r$ with $r\ge3$ we take $Z'=K_{r-1}$. For $C_4$ and for $K_4^-$ we take $Z'=P_3$. All proper induced subgraphs of these
+graphs are contained in $P_3$, except for the subgraph $K_3$ of $K_4^-$, which is null.
+\end{proof}
+
+In the same way we see that every connected vertex transitive graph $Z$ with at least three vertices is null: we take $Z$
+without a vertex for $Z'$. For $G=0$ this is a case of \cite[Proposition~3.4]{Smith}.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection*{What a component can hold}
+
+Let $X$, $a$, $b$ and $D_1,\dots,D_a$ be as in Theorem~\ref{thm:main}. The connected graphs with at most four vertices are $K_1$,
+$K_2$, $P_3$, $K_3$, $P_4$, $K_{1,3}$, $C_4$, $W$, $K_4^-$ and $K_4$. So by Lemma~\ref{lem:null} every connected induced subgraph
+of $X$ is null or one of the graphs $K_1$, $K_2$, $P_3$, $D_1,\dots,D_a$, $X$. This proves the last statement of the theorem.
+Table~\ref{tab:hold} shows what the graphs $P_3$, $D_i$ and $X$ can hold if we consider only these graphs and allow $K_2$ only
+once.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll}
+\toprule
+component & what it can hold\\
+\midrule
+$P_3$ & $P_3$; or $K_2$; or at most two $K_1$\\
+$D_i$ & $D_i$; or $P_3$; or $K_2$ and at most one $K_1$; or at most two $K_1$\\
+$X$ & $X$; or one $D_i$; or $P_3$ and at most $b$ graphs $K_1$; or $K_2$ and at most one $K_1$; or at most $2+b$ graphs $K_1$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{What a component can hold.}\label{tab:hold}
+\end{table}
+
+This is easy to check for $P_3$, $P_4$ and $W$. Let $z$ be a vertex of $X$. Since $X$ is connected, $z$ has a neighbor in every
+component of $X-z$. If there were three components, then $z$ and three such neighbors would form a claw. So $X-z$ has four
+vertices, at most two components, and it is not a claw. This means that it is one of the graphs
+\begin{equation}\label{eq:list}
+  P_4,\quad W,\quad C_4,\quad K_4^-,\quad K_4,\quad P_3+K_1,\quad K_3+K_1,\quad 2K_2 .
+\end{equation}
+Every proper induced subgraph of $X$ is contained in some $X-z$. So $X$ can hold $P_3$ and $K_1$ together if and only if $b=1$. It
+can hold $3K_1$ if and only if $b=1$, because $P_3+K_1$ is the only graph in \eqref{eq:list} that contains $3K_1$. It cannot
+hold $4K_1$ or $K_2+2K_1$, but it can hold $K_2+K_1$ because $P_4$ and $W$ can.
+
+The coefficient of $u^i$ in $(1-u)/(1-tu)$ is $1$ for $i=0$ and $t^i-t^{i-1}$ for $i\ge1$. By Lemmas~\ref{lem:vertices}
+and~\ref{lem:edges} the components $K_1$ and $K_2$ therefore contribute the first two factors in \eqref{eq:F}. It remains to
+consider the set $\MM$ of all graphs
+\[
+  G=kP_3+l_1D_1+\dots+l_aD_a+mX\qquad(k,l_1,\dots,l_a,m\ge0).
+\]
+Let $g(G)$ be the coefficient of $c^kd_1^{l_1}\cdots d_a^{l_a}x^m$ in $(1-t^2c)Y/(1-tcY)$. We have to show that $f(G)=g(G)$ for all
+$G\in\MM$.
+
+\subsection*{The numbers $\kappa$ and $\beta$}
+
+\begin{lemma}\label{lem:count}
+Let $G=kP_3+\sum_il_iD_i+mX$ and $H=k'P_3+\sum_il_i'D_i+m'X$ be in $\MM$, and put
+\[
+  e_i=l_i'-l_i,\qquad p=\sum_i\max(e_i,0),\qquad j=m-m',\qquad J=k+j-\sum_ie_i .
+\]
+\textup{(a)} $H\le G$ if and only if $p\le j$ and $k'\le J$.
+
+\textup{(b)} If $H\le G$, then $\kappa(G;H)=2(J-k')+b(j-p)$.
+
+\textup{(c)} Let $H\le G$ and $\kappa=\kappa(G;H)$. If $k'=J$, then $\beta(G;H)=t^\kappa$. If $k'<J$, then
+$\beta(G;H)=\varepsilon(1-t^{-1})t^\kappa$, where $\varepsilon=1$ if all $e_i\ge0$ and moreover $b=1$ or $j=p$, and
+$\varepsilon=0$ otherwise.
+\end{lemma}
+
+\begin{proof}
+(a) By Table~\ref{tab:hold} a component of $G$ can hold at most one component of $H$. A component $X$ of $H$ can only be placed
+in a component $X$ of $G$, a component $D_i$ in a component $D_i$ or $X$, and $P_3$ in every component. In a placement let $r$ be
+the number of components $D_1,\dots,D_a$ of $H$ that are placed in components $X$ of $G$. Then $p\le r\le j$, because the
+components $D_i$ of $G$ hold at most $l_i$ of the $l_i'$ components $D_i$ of $H$, and $m'$ components $X$ of $G$ hold an $X$. The
+number of components of $G$ that hold neither $X$ nor one of the $D_i$ is $k+\sum l_i+m-m'-\sum l_i'=J$, so $k'\le J$. Conversely,
+if $p\le j$ and $k'\le J$, then there is a placement with $r=p$: we put as many components $D_i$ of $H$ as possible into
+components $D_i$, and the components $P_3$ into any of the remaining $J$ components.
+
+(b) We count how many $K_1$ can be added to a placement. There are $J-k'$ empty components, and each of them takes two $K_1$, or
+$2+b$ if it is an $X$. A component $X$ that holds $P_3$ takes $b$ of them, and all other components that are not empty take none. There
+are $j-r$ components $X$ that are empty or hold $P_3$. So the number is $2(J-k')+b(j-r)$, and its largest value belongs to $r=p$.
+
+(c) If $k'=J$, then no component is empty in any placement of $H$, so $K_2$ cannot be added, and $\beta(G;H)=t^\kappa$. Let
+$k'<J$. By Table~\ref{tab:hold}, $K_2$ can only be placed in an empty component. If this is a $D_i$, or an $X$ with $b=0$, then
+it takes one $K_1$ less than before. If it is a $P_3$, or an $X$ with $b=1$, then it takes two $K_1$ less.
+
+Suppose first that some $e_i<0$, or that $b=0$ and $p<j$. In the placement with $r=p$ from (a) there is a component $D_i$ that
+holds no $D_i$, or a component $X$ that holds neither $X$ nor one of the $D_i$. Since $k'<J$ we can place the components $P_3$ in
+such a way that this component is empty. If we put $K_2$ there, we see that $\kappa(G;H+K_2)\ge\kappa-1$. By \eqref{eq:replace}
+this is an equality, and $\beta(G;H)=0$.
+
+Now let all $e_i\ge0$, and let $b=1$ or $j=p$. Take any placement of $H+K_2$ and its number $r$. If $K_2$ is in a component
+$D_i$, then at most $l_i-1$ of the components $D_i$ of $H$ are in components $D_i$, and so $r\ge p+1$. This is impossible if
+$b=0$, since then $r\le j=p$. If $b=1$, then the number of $K_1$ that can be added is $2(J-k')+(j-r)-1\le\kappa-2$. If $K_2$ is
+not in a component $D_i$, then it is in a $P_3$, or in an $X$ and $b=1$, because for $b=0$ we have $r=j$ and no $X$ is empty. So
+the number is $2(J-k')+b(j-r)-2\le\kappa-2$. The number $\kappa-2$ is reached if $r=p$: then all components $D_i$ hold a $D_i$,
+and we put $K_2$ into one of the $J-k'$ empty components. So $\kappa(G;H+K_2)=\kappa-2$ and
+$\beta(G;H)=t^\kappa-t^{\kappa-1}$.
+\end{proof}
+
+\subsection*{The sum over the components $P_3$}
+
+By Lemma~\ref{lem:null} only the graphs $H\in\MM$ contribute to \eqref{eq:beta} if $G\in\MM$. Since $\beta(G;G)=1$, these
+equations determine $f$ on $\MM$. We have $f(0)=1=g(0)$. So it is enough to show that
+\begin{equation}\label{eq:S}
+  S(G)=\sum_{H\in\MM,\ H\le G}\beta(G;H)\,g(H)=0\qquad\text{for all }G\in\MM,\ G\ne0 .
+\end{equation}
+The coefficient of $c^i$ in $(1-t^2c)Y/(1-tcY)$ is $Y$ for $i=0$ and $t^iY^{i+1}-t^{i+1}Y^i$ for $i\ge1$. With
+$E_i=t^{-i}Y^{i+1}$ for $i\ge0$ and $E_{-1}=0$ it is $t^{2i}(E_i-E_{i-1})$ in all cases. We fix $l_1',\dots,l_a',m'$ with
+$p\le j$, and we write $[V]$ for the coefficient of $d_1^{l_1'}\cdots d_a^{l_a'}x^{m'}$ in a power series $V$. By
+Lemma~\ref{lem:count}, $\kappa(G;H)=2J+b(j-p)-2k'$. So the terms of \eqref{eq:S} for $k'=0,1,\dots,J$ have the sum
+\[
+  t^{2J+b(j-p)}\bigl[E_J-E_{J-1}+\varepsilon(1-t^{-1})E_{J-1}\bigr]=t^{2J+b(j-p)}\bigl[E_J-t^{-\varepsilon}E_{J-1}\bigr]
+  =t^{J+b(j-p)}\bigl[Y^{J+1}-t^{1-\varepsilon}Y^J\bigr].
+\]
+The last step is also right for $J=0$. In this case $m'+\sum l_i'$ is the number of components of $G$. It is positive, so the
+coefficient $[Y^0]$ is $0$.
+
+\subsection*{The sum over a cone}
+
+Let $U$ be the series that arises from $Y$ if we replace every $d_i$ by $d_i/t$ and $x$ by $x/t^{1+b}$. Its constant term is $1$,
+its coefficients are in $\ZZ[t,t^{-1}]$, and \eqref{eq:Y} becomes
+\begin{equation}\label{eq:U}
+  (U-t)(1-t^{-b}xU)^{a+b-1}=(1-t)\prod_{i=1}^a(1-d_iU).
+\end{equation}
+Moreover $[Y^r]=t^{\sum l_i'+(1+b)m'}[U^r]$. Since $J+\sum l_i'+m'=k+\sum l_i+m$ and $j+m'=m$, we get
+\begin{equation}\label{eq:s}
+  S(G)=t^{k+\sum l_i+(1+b)m}\,s(l,m),\qquad s(l,m)=\sum_{l',m':\ p\le j}t^{-bp}\bigl[U^{J+1}-t^{1-\varepsilon}U^J\bigr].
+\end{equation}
+We fix $k$ and use \eqref{eq:s} to define $s(l,m)$ for all $l=(l_1,\dots,l_a)\in\ZZ^a$ and all $m\ge0$. The sum is finite,
+because $0\le m'\le m$ and $0\le l_i'\le l_i+m$, and it is empty if some $l_i<-m$. So
+\[
+  \Phi=\sum_{l\in\ZZ^a,\ m\ge0}s(l,m)\,d_1^{l_1}\cdots d_a^{l_a}x^m
+\]
+is a power series in $x$ whose coefficients are Laurent series in $d_1,\dots,d_a$. We show that $\Phi=0$.
+
+We have $d_1^{l_1}\cdots d_a^{l_a}x^m=\bigl(\prod_id_i^{-e_i}\bigr)x^j\cdot d_1^{l_1'}\cdots d_a^{l_a'}x^{m'}$, and $J$ and
+$\varepsilon$ depend only on $k$, $j$ and $e=(e_1,\dots,e_a)$. If we fix $e$ and $j$ and sum over all $l_i'\ge0$ and $m'\ge0$, then
+the coefficients of $U^{J+1}-t^{1-\varepsilon}U^J$, multiplied by their monomials, give back this series. Hence
+\[
+  \Phi=\sum_{e\in\ZZ^a,\ j\ge p}t^{-bp}\Bigl(\prod_id_i^{-e_i}\Bigr)x^j\bigl(U^{J+1}-t^{1-\varepsilon}U^J\bigr),\qquad
+  J=k+j-\sum_ie_i .
+\]
+Let $\alpha_i=d_iU$ and $\xi=xU$. Since $U-t^{1-\varepsilon}=(U-t)-\varepsilon(1-t)$, this is
+\[
+  \Phi=U^k\bigl((U-t)K-(1-t)K_0\bigr),\qquad K=\sum_{e\in\ZZ^a,\ j\ge p}t^{-bp}\Bigl(\prod_i\alpha_i^{-e_i}\Bigr)\xi^j,
+\]
+where $K_0$ is the part of the sum $K$ with $\varepsilon=1$. Let $q=t^{-b}\xi$. The sum over $j\ge p$ gives
+$\sum_jt^{-bp}\xi^j=q^p/(1-\xi)$, and $q^p$ is the product of the factors $q^{\max(e_i,0)}$. For a single index
+\[
+  \sum_{e\in\ZZ}\alpha^{-e}q^{\max(e,0)}=\frac{\alpha}{1-\alpha}+\frac1{1-q/\alpha}=\frac{1-q}{(1-\alpha)(1-q/\alpha)} .
+\]
+In $K_0$ all $e_i$ are at least $0$, and $j=p$ if $b=0$. Therefore
+\[
+  K=\frac1{1-\xi}\prod_{i=1}^a\frac{1-q}{(1-\alpha_i)(1-q/\alpha_i)},\qquad
+  K_0=\frac1{(1-\xi)^b}\prod_{i=1}^a\frac1{1-q/\alpha_i} .
+\]
+All these series exist, because $q/\alpha_i=t^{-b}x/d_i$ is a multiple of $x$. If $b=0$, then $q=\xi$. So in both cases
+$(1-\xi)^{b-1}(1-q)^a=(1-q)^{a+b-1}$, and
+\[
+  \Phi=U^kK_0\Bigl((U-t)(1-q)^{a+b-1}\prod_{i=1}^a\frac1{1-\alpha_i}-(1-t)\Bigr)=0
+\]
+by \eqref{eq:U}. So all $s(l,m)$ are $0$. This proves \eqref{eq:S} and Theorem~\ref{thm:main}.
+
+\section{Schr\"oder numbers and Catalan numbers}\label{sec:numbers}
+
+In \eqref{eq:Y} the variables occur only in the products $td_i$ and $tx$. So the coefficient of $d_1^{l_1}\cdots d_a^{l_a}x^m$ in
+$Y$ is divisible by $t^{m+\sum l_i}$. Let $A$ be the power series in $d_1,\dots,d_a,x$ whose coefficient at this monomial is the
+coefficient of $t^{m+\sum l_i}$ there. We get an equation for $A$ if we replace $d_i$ and $x$ by $d_i/t$ and $x/t$ in
+\eqref{eq:Y} and then put $t=0$:
+\begin{equation}\label{eq:A}
+  A(1-xA)^{a+b-1}=\prod_{i=1}^a(1-d_iA).
+\end{equation}
+By Theorem~\ref{thm:main} the coefficient of $d_1^{l_1}\cdots d_a^{l_a}x^m$ in $A$ is
+\begin{equation}\label{eq:lowest}
+  \mu(nK_1,\;l_1D_1+\dots+l_aD_a+mX)\qquad\text{with}\qquad n=m+\sum_il_i .
+\end{equation}
+
+\begin{proof}[Proof of Corollary~\ref{cor:mu}]
+Let $X$ be $P_5$ or the house. We consider only graphs without components $W$, that is, we put $d_i=0$ if $D_i=W$, and we write
+$d$ for the variable of $P_4$. Then \eqref{eq:A} is the equation $A=1-dA+xA^2$ in both cases.
+
+A \emph{Schr\"oder path} goes from $(0,0)$ to $(2n,0)$ with steps $(1,1)$, $(1,-1)$ and $(2,0)$, and never below the horizontal
+axis. It is empty, or it consists of a level step $(2,0)$ and a Schr\"oder path, or of a step $(1,1)$, a Schr\"oder path, a step
+$(1,-1)$ and another Schr\"oder path. So the generating function $B$ of these paths, in which $d$ marks the level steps and $x$
+marks the steps $(1,1)$, satisfies $B=1+dB+xB^2$, and $A$ arises from $B$ if we replace $d$ by $-d$. Hence the coefficient of
+$x^zd^y$ in $A$ is $(-1)^y$ times the number of Schr\"oder paths with $z$ steps $(1,1)$ and $y$ level steps. We get these paths
+from the $\Cat_z$ paths without level steps if we insert $y$ level steps into the sequence of the other $2z$ steps, so there are
+$\Cat_z\binom{2z+y}y$ of them. With $n=y+z$ this number is
+\[
+  \frac1{z+1}\binom{2z}z\binom{n+z}{2z}=\frac{(n+z)!}{(n-z)!\,z!\,(z+1)!}=T(n,z).
+\]
+This proves part (a) of Conjecture~\ref{conj:mu}, and $y=0$ gives part (b).
+
+For the last statement we put $d=0$ in \eqref{eq:Y}. The equation is then $Y=1-t^2xY+txY^2$. So $Y$ arises from $A$ if we replace
+$d$ by $t^2x$ and $x$ by $tx$, and the coefficient of $x^m$ in $Y$ is the sum of $(-1)^yT(m,m-y)\,t^{m+y}$ over $y=0,\dots,m$.
+\end{proof}
+
+Now let $X$ be any graph as in Theorem~\ref{thm:main}, and put $s=a+b$. This is the number of graphs among $P_4$, $W$ and
+$P_3+K_1$ that $X$ contains. For $d_1=\dots=d_a=0$ equation \eqref{eq:A} is $A(1-xA)^{s-1}=1$. So the series $V=xA$ satisfies
+$V=x(1-V)^{-(s-1)}$, and by Lagrange inversion the coefficient of $x^{n+1}$ in $V$, which is $\mu(nK_1,nX)$, is
+$\frac1{n+1}$ times the coefficient of $z^n$ in $(1-z)^{-(s-1)(n+1)}$. For $n\ge1$ this is $0$ if $s=1$, it is
+$\frac1{n+1}\binom{2n}n=\Cat_n$ if $s=2$, and it is $\frac1{n+1}\binom{3n+1}n$ if $s=3$. So Theorem~\ref{thm:five} holds for the
+graphs $X$ of Theorem~\ref{thm:main}.
+
+\section{The other graphs with five vertices}\label{sec:claw}
+
+\subsection*{Graphs without $K_{1,3}$, $P_4$ and $W$}
+
+Let $X$ be a connected graph with five vertices that contains none of these three graphs, and let $z$ be a vertex of $X$. If
+$X-z$ is not connected, let $Z$ be a component of $X-z$ with at least two vertices, which exists because $X$ has no claw, and let
+$w$ be a neighbor of $z$ in another component. If $z$ is joined to all vertices of $Z$, then $w$, $z$ and two adjacent vertices
+of $Z$ form a paw. If not, then $Z$ has two adjacent vertices of which only one is joined to $z$, and these two form a $P_4$ with
+$z$ and $w$. Both are impossible. So $X-z$ is connected, and by \eqref{eq:list} it is $C_4$, $K_4^-$ or $K_4$. In particular
+$s=0$. Every graph $H<X$ is contained in one of these three graphs, and if it has no null component, then $H\le P_3$. If $X$
+contains $P_3$, then $X$ is null by Lemma~\ref{lem:null} with $Z'=P_3$. If not, then $X=K_5$ is null as well. So
+$\mu(nK_1,nX)=0$.
+
+\subsection*{Lowest coefficients}
+
+For graphs with a claw we do not look for the whole polynomials $f(G)$, but only for their lowest coefficients.
+
+\begin{lemma}\label{lem:divisible}
+If $G$ has $c$ components and no isolated vertices, then $t^c$ divides $f(G)$, that is, $\mu(nK_1,G)=0$ for all $n<c$.
+\end{lemma}
+
+\begin{proof}
+We use \eqref{eq:kappa} and induction on the number of vertices of $G\ne0$. Let $H<G$ be a graph with $c'$ components and no
+isolated vertices. In a placement of $H$ in $G$ at least $c-c'$ components of $G$ are empty, so $\kappa(G;H)\ge c-c'$. By
+induction $t^{c'}$ divides $f(H)$, so $t^c$ divides $t^{\kappa(G;H)}f(H)$. Since $\kappa(G;G)=0$ and $\tau(G)=0$, it also divides
+$f(G)$.
+\end{proof}
+
+For a graph $G$ with $c$ components and no isolated vertices let $\lambda(G)=\mu(cK_1,G)$. This is the coefficient of $t^c$ in
+$f(G)$. By Lemma~\ref{lem:edges}, $\lambda(G+K_2)=-\lambda(G)$ if $K_2$ is not a component of $G$, and $\lambda(G+jK_2)=0$ if
+$j\ge2$. We say that a graph $H\le G$ is \emph{tight} in $G$ if it has no isolated vertices, the same number of components as $G$,
+and $H+K_1\not\le G$. If $G\ne0$ has no isolated vertices and no complete graph is a component of $G$, then
+\begin{equation}\label{eq:tight}
+  \sum_{H\text{ tight in }G}\lambda(H)=0 .
+\end{equation}
+This is the coefficient of $t^c$ in \eqref{eq:kappa}. Indeed, a graph $H$ with $c'$ components contributes to this coefficient
+only if $\kappa(G;H)+c'\le c$. Every empty component of $G$ can take two $K_1$, so $\kappa(G;H)\ge2(c-c')$. It follows that
+$c'\ge c$, and then that $c'=c$ and $\kappa(G;H)=0$.
+
+We call a connected graph $Z$ \emph{weakly null} if $\lambda(G+Z)=0$ for all graphs $G$ without isolated vertices. Null graphs
+are weakly null. For a connected graph $Z$ let $\WW(Z)$ be the set of all graphs $H<Z$, $H\ne0$, that have at most one component
+$K_1$, at most one component $K_2$ and no weakly null component. For example, $\WW(P_4)=\WW(W)=\{P_3,\,K_2+K_1,\,K_2,\,K_1\}$.
+
+\begin{lemma}\label{lem:weak}
+Let $Z$ be a connected graph, and let $Z'<Z$ be a connected graph that is not complete. If $H\le Z'$ for all $H\in\WW(Z)$, then
+$Z$ is weakly null. In particular, $K_{1,3}$, $K_{1,4}$, $K_{2,3}$, $K_{1,1,3}$ and the graph $K_{1,4}$ with an additional edge
+are weakly null.
+\end{lemma}
+
+\begin{proof}
+We show $\lambda(G+Z)=0$ by induction on the number of vertices of $G$. If $K_2$ is a component of $G$, this follows from the
+formulas above, and if some $K_r$ with $r\ge3$ is a component of $G$, it follows from Lemma~\ref{lem:null}. So we may assume that
+$G$ has no complete component, and then \eqref{eq:tight} holds for $G+Z$ and for $G+Z'$. Let $H\ne G+Z$ be a graph with
+$\lambda(H)\ne0$ that is tight in one of the two. Then $H$ has at most one component $K_2$ and no weakly null component, and by
+induction it has no component $Z$. So in a placement of $H$ or $H+K_1$ in $G+Z$ the component $Z$ is empty or holds a graph in
+$\WW(Z)$. This graph is contained in $Z'$. Hence $H\le G+Z$ if and only if $H\le G+Z'$, and the same is true for $H+K_1$. So $H$
+is tight in both graphs. The two sums \eqref{eq:tight} differ only by the term $\lambda(G+Z)$, and so this term is $0$.
+
+We have $\WW(K_{1,3})=\{P_3,K_2,K_1\}$, and we can take $Z'=P_3$. After that we know that a graph with a component $K_{1,3}$ does
+not belong to any set $\WW(Z)$. The induced subgraphs with four vertices are $K_{1,3}$ and $4K_1$ for $K_{1,4}$, $K_{1,3}$ and
+$C_4$ for $K_{2,3}$, and $K_{1,3}$ and $K_4^-$ for $K_{1,1,3}$. So $\WW(Z)=\{P_3,K_2,K_1\}$ for these three graphs too, and again
+we take $Z'=P_3$. For $K_{1,4}$ with an additional edge they are $K_{1,3}$, $W$ and $K_2+2K_1$. Here all graphs in $\WW(Z)$ are
+contained in $Z'=W$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:five}]
+Let $X$ be a connected graph with five vertices that contains a claw. If the fifth vertex is joined to the center of the claw and
+to $0$, $1$, $2$ or $3$ of its leaves, then $X$ is $K_{1,4}$, $K_{1,4}$ with an additional edge, the dart or $K_{1,1,3}$. If it is
+joined to $1$, $2$ or $3$ leaves only, then $X$ is the fork, the banner or $K_{2,3}$. The fork, the banner and the dart are
+defined in Figure~\ref{fig:five}. The other four graphs contain at most one of the graphs $P_4$, $W$ and $P_3+K_1$, and
+$\mu(nK_1,nX)=\lambda(nX)=0$ by Lemma~\ref{lem:weak}.
+
+The induced subgraphs with four vertices are $K_{1,3}$, $P_4$, $P_3+K_1$, $K_2+2K_1$ for the fork, $K_{1,3}$, $P_4$, $P_3+K_1$,
+$C_4$ for the banner, $K_{1,3}$, $W$, $P_3+K_1$, $K_4^-$ for the dart, and $P_4$, $P_3+K_1$, $2K_2$ for $P_5$. So $s=2$ for all of
+these graphs. If $X$ is the fork, the banner or $P_5$, then
+\[
+  \WW(X)=\{P_4,\;P_3+K_1,\;P_3,\;K_2+K_1,\;K_2,\;K_1\}.
+\]
+Let $X$ be the fork or the banner, and let $G=kP_3+lP_4+mX$. The equation \eqref{eq:tight} determines $\lambda(G)$ from the
+numbers $\lambda(H)\ne0$ of the graphs $H<G$ that are tight in $G$. These graphs have the same form, or this form and one more
+component $K_2$. Whether they are tight in $G$ depends only on what the components of $G$ can hold of $H$ and $H+K_1$, and for a
+component $X$ this is $X$ or a graph in $\WW(X)$. So $\lambda(G)$ does not change if we replace $X$ by $P_5$. If $X$ is the dart,
+then $W$ takes the place of $P_4$ in $\WW(X)$. Since $\WW(W)=\WW(P_4)$, the numbers $\lambda(kP_3+lW+mX)$ and
+$\lambda(kP_3+lP_4+mP_5)$ are equal. In all three cases we get
+$\mu(nK_1,nX)=\lambda(nX)=\lambda(nP_5)=\Cat_n$.
+\end{proof}
+
+It is easy to find all graphs $X$ with $s\ge2$. If $X$ contains $P_3+K_1$, then the fifth vertex is joined to the $K_1$ and to an
+end, to the middle, to both ends, to an end and the middle or to all vertices of the $P_3$. This gives $P_5$, the fork, the
+banner, the bull and the dart. Otherwise $X$ contains $P_4$ and $W$. Among the nine connected graphs that arise from $P_4$ if we
+add a vertex, these are the house, the gem, the kite and the tadpole.
+
+\section{Level numbers}\label{sec:levels}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uni}~\textup{(a)}]
+Let $a_1,\dots,a_4$ and $b_1,\dots,b_4$ be the vertices of the two copies of $K_4$ in $Q$, and let $a_1b_1$ and $a_2b_2$ be the
+two edges between them. An induced subgraph of $Q$ consists of $p$ of the vertices $a_\nu$, of $q$ of the vertices $b_\nu$, and of
+$i$ of the two edges $a_1b_1$ and $a_2b_2$. Up to isomorphism it depends only on $p$, $q$ and $i$, and by symmetry we may assume
+that $p\ge q$. We call it $(p,q)_i$.
+
+Let $i=2$. Then $a_1,a_2,b_1,b_2$ are chosen, and every other vertex can be added. So all pairs $(p,q)$ with $2\le q\le p\le4$
+occur. Let $i=1$, and let $a_1$ and $b_1$ be chosen. Then $a_2$ and $b_2$ are not both chosen, and so $q\le3$. All pairs with
+$1\le q\le p\le4$ and $q\le3$ occur, because the vertices $a_2,a_3,a_4,b_3,b_4$ are free if $b_2$ is not chosen. Let $i=0$. If
+$p=4$, then $b_1$ and $b_2$ are not chosen, and $q$ can be $0$, $1$ or $2$. The vertices $a_1,a_3,a_4,b_2,b_3,b_4$ give all pairs
+with $0\le q\le p\le3$ and $p\ge1$. Table~\ref{tab:Q} shows the result. The graph $(1,1)_1$ is missing there, because it is
+$K_2=(2,0)_0$. The other graphs are all different: $p$ is the number of vertices of the largest complete subgraph, $p+q$ is the
+number of all vertices, and $\binom p2+\binom q2+i$ is the number of edges.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cclc}
+\toprule
+vertices & number & induced subgraphs of $Q$ & connected\\
+\midrule
+$1$ & $1$ & $(1,0)_0$ & $1$\\
+$2$ & $2$ & $(2,0)_0$, $(1,1)_0$ & $1$\\
+$3$ & $3$ & $(3,0)_0$, $(2,1)_0$, $(2,1)_1$ & $2$\\
+$4$ & $6$ & $(4,0)_0$, $(3,1)_0$, $(3,1)_1$, $(2,2)_0$, $(2,2)_1$, $(2,2)_2$ & $4$\\
+$5$ & $5$ & $(4,1)_0$, $(4,1)_1$, $(3,2)_0$, $(3,2)_1$, $(3,2)_2$ & $3$\\
+$6$ & $6$ & $(4,2)_0$, $(4,2)_1$, $(4,2)_2$, $(3,3)_0$, $(3,3)_1$, $(3,3)_2$ & $4$\\
+$7$ & $2$ & $(4,3)_1$, $(4,3)_2$ & $2$\\
+$8$ & $1$ & $(4,4)_2$ & $1$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{The $26$ graphs in $[K_1,Q]$. The last column counts the connected ones, which are those with $i\ge1$ or
+$q=0$.}\label{tab:Q}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uni}~\textup{(b)}]
+We use the names of the vertices in Figure~\ref{fig:uni}. A connected induced subgraph $H\ne R$ of $R$ remains connected if we add
+a vertex of $R$ that has a neighbor in $H$. So we find all of them if we delete vertices one by one and keep only connected
+graphs. By symmetry we may first delete $z$, $v_1$ or $v_2$. This gives $C_6$, the cycle $zv_3v_4v_5$ with a vertex joined to
+$v_3$ and another one joined to $v_5$, and two cycles $zv_1v_6v_5$ and $zv_3v_4v_5$ with a common edge. These three graphs are
+different. If we delete one more vertex, then $C_6$ gives $P_5$, and each of the other two gives only $P_5$, the banner and graphs
+that are not connected. A connected graph with four vertices in $R$ contains no triangle, so it is $P_4$, $K_{1,3}$ or $C_4$, and
+all three occur. The only smaller ones are $P_3$, $K_2$ and $K_1$.
+\end{proof}
+
+Taking complements does not change the order in $\GG$. So $[K_1,Q]$ has the same level numbers as the interval from $K_1$ to the
+complement of $Q$, which is $K_{4,4}$ without two edges that have no common vertex. The dip in the level numbers of $Q$ has a
+simple reason: the pairs $(2,2)$ and $(3,3)$ with $p=q$ exist only for an even number of vertices. The same effect gives more.
+
+\begin{proposition}\label{prop:peaks}
+Let $m\ge2$ be even, and let $Q_m$ consist of two disjoint copies of $K_{2m}$ and $m$ edges between them without common vertices.
+Let $r_k$ be the number of graphs with $k$ vertices in the interval $[K_1,Q_m]$ of $\GG$. Then $r_{k-1}<r_k>r_{k+1}$ for
+$k=2m,2m+2,\dots,3m$. So the number of local maxima of the level numbers is not bounded.
+\end{proposition}
+
+\begin{proof}
+As for $Q=Q_2$, the induced subgraphs are graphs $(p,q)_i$ with $0\le q\le p\le2m$ and $0\le i\le\min(q,m)$, and those with at
+least three vertices are different for different triples. If $p+q\le3m$, then all these $i$ occur. Indeed, if we choose as few ends
+of the $m$ edges as possible, then their number is $\max(p-m,0)+\max(q-m,0)\le m$, and we can take them from different edges, so
+that $i=0$. From there we can exchange vertices one by one until $i=\min(q,m)$, and $i$ changes by at most $1$ in each step. So for
+$3\le k\le3m$ the number $r_k$ is the sum of $\min(q,m)+1$ over all $q$ from $\max(k-2m,0)$ to $\lfloor k/2\rfloor$.
+
+If we go from $k=2m-1$ to $2m$, we only get a new term for $q=m$. Let $2m\le k<3m$. If we go from $k$ to $k+1$, we lose the term
+$k-2m+1$ for $q=k-2m$, and if $k$ is odd, we get a new term $m+1$ for $q=(k+1)/2$. So $r_{k+1}<r_k$ if $k$ is even, and
+$r_{k+1}-r_k=3m-k>0$ if $k$ is odd. Finally, $r_{3m+1}\le r_{3m}-(m+1)$, because only the values $q=m+1,\dots,3m/2$ are possible for
+$k=3m+1$.
+\end{proof}
+
+The same is true in $\GG^c$, where the terms for $q\ge1$ are $\min(q,m)$ instead of $\min(q,m)+1$.
+
+An analogous conjecture for another poset, the permutations with pattern containment, was made by McNamara and Steingr\'imsson
+\cite[Conjecture~9.4]{McS} in 2015. It was disproved in public repositories on 25 and 26 November 2026 \cite{Repos}.
+
+Smith also asked whether the coatoms of $[H,G]$, that is, the maximal elements below $G$, are unique for every pair $H<G$
+\cite[Question~5.3]{Smith}. If this means that $H$ and the set of coatoms determine $G$, then the answer is no: for $r\ge2$ the
+intervals $[rK_1,K_{2,r}]$ and $[rK_1,K_{1,1,r}]$ have three elements each, and $K_{1,r}$ is the only coatom in both.
+
+\section{Programs}\label{sec:programs}
+
+Two Python programs without further packages accompany this paper as ancillary files. They compute with integers only, and each of
+them runs for less than a minute on a desktop computer. The first one, \file{verify.py}, finds induced subgraphs by deleting
+vertices and computes $\mu$ from its definition. It computes Table~\ref{tab:small} and the numbers that are compared with those of
+Smith. It checks Corollary~\ref{cor:mu} for up to five components, Theorem~\ref{thm:main} for $8447$ graphs $G$ and all eleven
+graphs $X$ that satisfy its conditions, Theorem~\ref{thm:five} for all $21$ graphs $X$ and $n\le4$, and
+Lemmas~\ref{lem:vertices}, \ref{lem:edges}, \ref{lem:null} and~\ref{lem:divisible} for all $1253$ graphs with at most seven
+vertices. Part (c) of Theorem~\ref{thm:uni} and the statements after this theorem rest on it. For them it goes through all
+intervals $[H,G]$ of $\GG$ with $|G|\le8$ and of $\GG^c$ with $|G|\le7$. The second one, \file{second\_check.py}, shares no code
+with the first. It decides $H\le G$ by placements, computes $\mu$ from the top of the interval, puts the values into
+\eqref{eq:Y} instead of solving this equation, and compares them with numbers of Schr\"oder paths. It also checks
+Lemma~\ref{lem:count} for $8525$ pairs of graphs, the level numbers in Theorem~\ref{thm:uni} and Proposition~\ref{prop:peaks},
+and Table~\ref{tab:small} for $n\le6$, and it tests random sets for the property in Section~\ref{sec:almost}. Apart from this, only
+the numbers in the next section depend on computations.
+
+\section{Questions}
+
+1. The next case is the path with six vertices. Here $\mu(nK_1,nP_6)$ is $-1$, $3$, $-14$, $81$ for $n=1,2,3,4$
+\cite[Table~1]{Smith}, and the next two values are $-533$ and $3822$. Is the generating function algebraic? The method of
+Section~\ref{sec:proof} does not apply directly, because $P_6$ can hold $P_3$ and $K_2$ at the same time.
+
+2. Smith's proof for $P_5$ uses a bijection between critical chains and Dyck paths. Is there such a proof for the Schr\"oder paths
+in Conjecture~\ref{conj:mu}(a), and for the bull? Its numbers count pairs of ternary trees \cite{OEIS}.
+
+3. We do not know a forest $G$ for which the interval $[K_1,G]$ of $\GG$ is not unimodal. In $\GG^c$ there are such trees. For
+example, take a vertex that is joined to two vertices with two more neighbors each and to one end of each of two paths $P_3$. This
+tree has $13$ vertices, and up to isomorphism it has $1,1,1,2,3,5,9,8,9,7,5,2,1$ subtrees with $1,\dots,13$ vertices.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{EK}
+P. Erd\H os and J. Koml\'os, On the capacity of graphs, \emph{Period. Math. Hungar.} \textbf{3} (1973), 125-133.
+\href{https://doi.org/10.1007/BF02018467}{doi:10.1007/BF02018467}.
+
+\bibitem{ER}
+P. Erd\H os and A. R\'enyi, Asymmetric graphs, \emph{Acta Math. Acad. Sci. Hungar.} \textbf{14} (1963), 295-315.
+\href{https://doi.org/10.1007/BF01895716}{doi:10.1007/BF01895716}.
+
+\bibitem{Korshunov}
+A. D. Korshunov, Number of nonisomorphic subgraphs in an $n$-point graph, \emph{Mat. Zametki} \textbf{9} (1971), 263-273 (Russian).
+English translation: \emph{Math. Notes} \textbf{9} (1971), 155-160. \url{https://www.mathnet.ru/eng/mzm9666}.
+
+\bibitem{KZ}
+M. Krivelevich and M. Zhukovskii, Non-isomorphic subgraphs in random graphs, preprint, 2025.
+\href{https://arxiv.org/abs/2505.14623}{arXiv:2505.14623}.
+
+\bibitem{LW}
+D. Leach and M. Walsh, A characterization of lattice-ordered graphs, \emph{Integers} \textbf{7(2)} (2007), A22.
+\href{https://doi.org/10.5281/zenodo.8347630}{doi:10.5281/zenodo.8347630}.
+
+\bibitem{McS}
+P. R. W. McNamara and E. Steingr\'imsson, On the topology of the permutation pattern poset, \emph{J. Combin. Theory Ser. A}
+\textbf{134} (2015), 1-35. \href{https://arxiv.org/abs/1305.5569}{arXiv:1305.5569}.
+
+\bibitem{MS}
+V. B. Mnukhin and I. J. Siemons, On the Livingstone-Wagner theorem, \emph{Electron. J. Combin.} \textbf{11} (2004), R29.
+\href{https://doi.org/10.37236/1782}{doi:10.37236/1782}.
+
+\bibitem{Muller}
+V. M\"uller, Probabilistic reconstruction from subgraphs, \emph{Comment. Math. Univ. Carolin.} \textbf{17} (1976), 709-719.
+\url{https://dml.cz/handle/10338.dmlcz/105731}.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, sequences A006013 and A088617. \url{https://oeis.org}.
+
+\bibitem{PR}
+M. Pouzet and I. G. Rosenberg, Sperner properties for groups and relations, \emph{European J. Combin.} \textbf{7} (1986),
+349-370. \href{https://doi.org/10.1016/S0195-6698(86)80007-5}{doi:10.1016/S0195-6698(86)80007-5}.
+
+\bibitem{Repos}
+Public repositories with counterexamples to \cite[Conjecture~9.4]{McS}, found by users of GitHub: aadrianvv in
+\href{https://github.com/1337isnot1337/solved-conjectures/tree/main/results/mcnamara-steingrimsson-rank-unimodality}{github.com/1337isnot1337/solved-conjectures},
+25 November 2026 (permutations of more than $100000$ letters);
+\href{https://github.com/Luisproofs/mcnamara-steingrimsson-disproof}{github.com/Luisproofs/mcnamara-steingrimsson-disproof},
+26 November 2026 (at most $38$ letters); and
+\href{https://github.com/farilyaz/MathProofs/tree/main/conjectures/permutation-interval-unimodality}{github.com/farilyaz/MathProofs},
+26 November 2026 (at most $372$ letters).
+
+\bibitem{Sloss}
+C. A. Sloss, The induced subgraph order on unlabelled graphs, \emph{Electron. J. Combin.} \textbf{13} (2006), N17.
+\href{https://doi.org/10.37236/1155}{doi:10.37236/1155}.
+
+\bibitem{Smith}
+J. P. Smith, The poset of graphs ordered by induced containment, \emph{J. Combin. Theory Ser. A} \textbf{168} (2019), 348-373.
+\href{https://arxiv.org/abs/1806.01821}{arXiv:1806.01821}.
+
+\bibitem{Stanton}
+D. Stanton, Unimodality and Young's lattice, \emph{J. Combin. Theory Ser. A} \textbf{54} (1990), 41-53.
+\href{https://doi.org/10.1016/0097-3165(90)90004-G}{doi:10.1016/0097-3165(90)90004-G}.
+
+\bibitem{Sykes}
+S. R. Sykes, The poset of unlabeled induced subgraphs of a finite graph, \emph{Algebra Universalis} \textbf{81} (2020), no.~2, Paper
+No.~11. \href{https://doi.org/10.1007/s00012-020-0642-0}{doi:10.1007/s00012-020-0642-0}.
+
+\bibitem{Thatte}
+B. D. Thatte, Subgraph posets and graph reconstruction, preprint, 2006.
+\href{https://arxiv.org/abs/math/0609574}{arXiv:math/0609574}.
+
+\bibitem{Vatter}
+V. Vatter, An assortment of problems in permutation patterns: unimodality, equivalence, derangements, and sorting, \emph{Discrete
+Math. Theor. Comput. Sci.} \textbf{28:1} (2026), Permutation Patterns 2025.
+\href{https://arxiv.org/abs/2602.16355}{arXiv:2602.16355}.
+
+\bibitem{Vizing}
+V. G. Vizing, Some unsolved problems in graph theory, \emph{Uspekhi Mat. Nauk} \textbf{23} (1968), no.~6, 117-134 (Russian). English
+translation: \emph{Russian Math. Surveys} \textbf{23} (1968), no.~6, 125-141. \url{https://www.mathnet.ru/eng/rm5685}.
+
+\bibitem{Ziegler}
+G. M. Ziegler, On the poset of partitions of an integer, \emph{J. Combin. Theory Ser. A} \textbf{42} (1986), 215-222.
+\href{https://doi.org/10.1016/0097-3165(86)90092-0}{doi:10.1016/0097-3165(86)90092-0}.
+
+\end{thebibliography}
+
+\end{document}
