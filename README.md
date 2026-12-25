@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07619](https://hexagonmath.org/2612.07619).
 
 A graph is a set of points, some of which are connected by lines. If you delete points, together with their lines, you
 get smaller graphs that are contained in the first one. In 2019 J. P. Smith studied all graphs with this order and left

@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.07619"
 license: MIT
 abstract: >-
   The set of all finite graphs is ordered by the relation of being an induced subgraph. This repository has a
