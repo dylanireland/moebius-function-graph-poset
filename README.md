@@ -86,8 +86,7 @@ intervals below graphs with at most 8 points.
 
     python3 second_check.py
 
-This takes about half a minute, shares no code with the first program and uses other methods. Both programs run on GitHub
-after every change.
+This takes about half a minute, shares no code with the first program and uses other methods.
 
 The programs cover small cases only. That the statements hold in general rests on the proofs, with one exception: that
 there are no smaller examples in the last section is the result of the computation.
